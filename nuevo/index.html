@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cincuenta Cosechas · Nuestra Señora de la Soledad</title>
+<meta name="description" content="Cincuenta años haciendo vino en Aceuchal. Edición limitada 50 aniversario: Viña Aceuchal Roble Selección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   RESET & TOKENS
+───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bone:    #14110D;
+  --bone-2:  #1C1813;
+  --ink:     #ECE4D4;
+  --ink-mid: #B5AD9F;
+  --ink-soft:#8C8475;
+  --line:    rgba(236,228,212,.10);
+  --wine:    #B8434F;
+  --ease:    cubic-bezier(.16,1,.3,1);
+
+  /* spacing — mobile base */
+  --pad: 1.25rem;
+  --section-gap: 5rem;
+}
+
+html{ background:var(--bone) }
+
+body{
+  background:var(--bone);
+  color:var(--ink);
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body.lock{ overflow:hidden; height:100vh }
+
+::selection{ background:var(--wine); color:var(--bone) }
+
+/* grain overlay — da textura de papel impreso */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9999;
+  opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────
+   LOADER
+───────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:1000;
+  background:var(--bone);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .9s var(--ease);
+  transition-delay:.3s;
+}
+#loader.done{ opacity:0; pointer-events:none }
+#loader .n{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(5rem,22vw,14rem);
+  letter-spacing:-.04em;color:var(--ink);
+  font-variation-settings:'opsz' 144;
+  line-height:1;
+}
+#loader .bar{
+  position:absolute;bottom:0;left:0;
+  height:1.5px;background:var(--ink);width:0;
+}
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem var(--pad);
+  mix-blend-mode:normal;
+}
+.nav-l,.nav-c,.nav-r{
+  font-family:'Fragment Mono',monospace;
+  font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);
+}
+.nav-c{ color:var(--ink-soft); display:none }
+
+/* ─────────────────────────────────────────
+   KINETIC PRIMITIVES
+───────────────────────────────────────── */
+.line{ overflow:hidden; display:block }
+.line>span{
+  display:block;transform:translateY(106%);
+  transition:transform 1.1s var(--ease);
+}
+.in .line>span{ transform:translateY(0) }
+
+.fade{
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
+}
+.in .fade,.in.fade{ opacity:1;transform:translateY(0) }
+
+.dl1{transition-delay:.1s}
+.dl2{transition-delay:.2s}
+.dl3{transition-delay:.3s}
+.dl4{transition-delay:.4s}
+
+/* ─────────────────────────────────────────
+   HERO  (mobile-first)
+───────────────────────────────────────── */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--pad) 3.5rem;
+  padding-top:4.8rem;
+  position:relative;
+}
+.hero__foot{
+  display:flex;flex-direction:column;width:100%;
+}
+
+.hero .kick{
+  font-family:'Fragment Mono',monospace;
+  font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:1.6rem;
+}
+
+.hero h1{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(3.8rem,18vw,13rem);
+  line-height:.9;letter-spacing:-.04em;
+  font-variation-settings:'opsz' 144;
+}
+.hero h1 em{ font-style:italic;font-weight:300 }
+
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:1.4rem 2rem;
+  margin-top:2.8rem;
+  padding-top:1.6rem;
+  border-top:.5px solid var(--line);
+}
+.hero .meta-item{ display:flex;flex-direction:column;gap:4px }
+.hero .meta .l{
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+}
+.hero .meta .v{
+  font-family:'Fragment Mono',monospace;
+  font-size:.64rem;letter-spacing:.04em;color:var(--ink);
+}
+
+.hero .cue{
+  position:absolute;bottom:1.8rem;right:var(--pad);
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex;align-items:center;gap:8px;
+}
+.hero .cue .d{width:5px;height:5px;border-radius:50%;background:var(--wine)}
+
+/* ─────────────────────────────────────────
+   HAIRLINE
+───────────────────────────────────────── */
+.hair{ height:.5px;background:var(--line);margin:0 var(--pad) }
+
+/* ─────────────────────────────────────────
+   STATEMENT
+───────────────────────────────────────── */
+.statement{
+  padding:var(--section-gap) var(--pad);
+  max-width:900px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2rem;
+}
+.statement::before{
+  content:'';
+  display:block;
+  width:32px;height:1px;
+  background:var(--wine);
+}
+.statement p{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(1.55rem,4.8vw,3.1rem);
+  line-height:1.12;letter-spacing:-.03em;
+  font-variation-settings:'opsz' 144;
+}
+.statement p em{ font-style:italic;color:var(--wine) }
+.statement .w{
+  display:inline-block;opacity:.12;
+  transition:opacity .55s var(--ease);
+}
+.statement .w.on{ opacity:1 }
+
+/* ─────────────────────────────────────────
+   ARCHIVE HEADER
+───────────────────────────────────────── */
+.arch-tag{
+  padding:0 var(--pad);
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:2rem;
+  flex-wrap:wrap;gap:.6rem;
+}
+.arch-tag .t{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(1.5rem,5vw,2.4rem);
+  letter-spacing:-.02em;font-style:italic;
+}
+.arch-tag .s{
+  font-family:'Fragment Mono',monospace;
+  font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* ─────────────────────────────────────────
+   COSECHA  (mobile-first = single column)
+───────────────────────────────────────── */
+.cosecha{
+  padding:3.8rem var(--pad);
+  border-top:.5px solid var(--line);
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-areas:"idx" "lead" "body" "canvas";
+  gap:1.6rem;
+}
+
+.cosecha .idx{
+  grid-area:idx;
+  font-family:'Fragment Mono',monospace;
+  font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);line-height:1.8;
+}
+
+.cosecha .lead{ grid-area:lead;position:relative;z-index:3 }
+
+.cosecha .lead .yr{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(4.5rem,22vw,8rem);
+  line-height:.82;letter-spacing:-.05em;
+  font-variation-settings:'opsz' 144;
+  display:block;overflow:hidden;
+}
+.cosecha .lead .yr span{
+  display:block;transform:translateY(106%);
+  transition:transform 1.1s var(--ease);
+}
+.cosecha.in .lead .yr span{ transform:translateY(0) }
+
+.cosecha .lead .ti{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+  font-size:1.3rem;color:var(--ink);
+  margin-top:1rem;
+}
+
+.cosecha .body{ grid-area:body;position:relative;z-index:3 }
+
+.cosecha .anada{
+  display:flex;gap:1.5rem 2rem;flex-wrap:wrap;
+  margin-bottom:1.4rem;
+}
+.cosecha .anada div{ display:flex;flex-direction:column;gap:3px }
+.cosecha .anada .l{
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.cosecha .anada .v{
+  font-family:'Fragment Mono',monospace;font-size:.62rem;color:var(--ink);
+}
+
+.cosecha .body p{
+  font-size:1rem;line-height:1.78;color:var(--ink-soft);font-weight:300;
+}
+.cosecha .note{
+  font-style:italic;font-size:1rem;color:var(--wine);
+  margin-top:1.1rem;line-height:1.45;
+  padding-left:1rem;border-left:1.5px solid var(--wine);
+}
+
+.cosecha .body .fade,
+.cosecha .lead .ti{
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1s var(--ease) .15s,transform 1s var(--ease) .15s;
+}
+.cosecha.in .body .fade,
+.cosecha.in .lead .ti{ opacity:1;transform:translateY(0) }
+
+.cosecha .canvas{
+  grid-area:canvas;
+  position:relative;
+  align-self:stretch;
+  pointer-events:none;
+  min-height:0;
+}
+
+/* ─── hover dim effect (desktop only, declared later) ─── */
+
+/* ─── images in canvas ─── */
+.cv-img{
+  position:absolute;object-fit:cover;opacity:0;
+  transform:translateY(18px) scale(.96);
+  transition:opacity .7s var(--ease),transform .9s var(--ease);
+  will-change:transform,opacity;
+  border:.5px solid var(--line);
+  box-shadow:0 28px 64px -30px rgba(0,0,0,.85);
+  filter:grayscale(1) brightness(.84) contrast(1.06);
+}
+.cv-img.show{ opacity:.95;transform:translateY(0) scale(1) }
+
+.cv-cap{
+  position:absolute;
+  font-family:'Fragment Mono',monospace;
+  font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);background:var(--wine);padding:3px 8px;
+  opacity:0;transition:opacity .5s var(--ease);
+  z-index:5;white-space:nowrap;
+}
+.cv-cap.show{ opacity:1 }
+
+/* ─── mobile thumbnail strip ─── */
+.cos-thumbs{ display:none }
+
+/* ─────────────────────────────────────────
+   FLAVOR
+───────────────────────────────────────── */
+.flavor{
+  padding:var(--section-gap) var(--pad);
+  border-top:.5px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr;
+  gap:3.5rem;
+}
+
+.flavor .k{
+  font-family:'Fragment Mono',monospace;
+  font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:1.6rem;
+}
+
+.flavor h2{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(1.7rem,5.5vw,2.8rem);
+  line-height:1.22;letter-spacing:-.02em;
+}
+.flavor h2 em{ font-style:italic;color:var(--wine) }
+
+.flavor>.col>p{
+  font-size:.98rem;line-height:1.78;
+  color:var(--ink-soft);margin-top:1.2rem;
+}
+
+.strata{ margin-top:2.4rem }
+
+.st{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:baseline;
+  gap:.6rem 1.2rem;
+  padding:.9rem 0;
+  border-top:.5px solid var(--line);
+  opacity:0;transform:translateX(-14px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.flavor.in .st{ opacity:1;transform:translateX(0) }
+
+.st .o{
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.st.added .o{ color:var(--wine) }
+.st .n{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;
+  grid-column:1;
+}
+.st .d{
+  font-family:'Fragment Mono',monospace;
+  font-size:.54rem;color:var(--ink-soft);
+  line-height:1.6;letter-spacing:.02em;
+  grid-column:2;grid-row:1/3;
+  align-self:center;
+  display:none; /* shown on wider screens */
+}
+
+/* flavor video */
+.flavor-media{
+  position:relative;width:100%;
+  aspect-ratio:3/4;
+  max-height:min(72vh,420px);
+  border:.5px solid var(--line);
+  overflow:hidden;
+  background:var(--ink);
+}
+.flavor-video{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  filter:contrast(1.04) saturate(.92);
+}
+
+/* ─────────────────────────────────────────
+   FINALE / PRODUCTO
+───────────────────────────────────────── */
+.finale{
+  padding:var(--section-gap) var(--pad) 4rem;
+  border-top:.5px solid var(--line);
+}
+
+.finale .lead-line{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(2rem,9vw,5.5rem);
+  line-height:.95;letter-spacing:-.03em;
+  font-variation-settings:'opsz' 144;
+  margin-bottom:3.5rem;
+  max-width:16ch;
+}
+.finale .lead-line em{ font-style:italic;color:var(--wine) }
+
+.fgrid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:3rem;
+  align-items:center;
+}
+
+.fbottle{
+  display:flex;justify-content:center;align-items:center;
+  padding:2rem 0;
+}
+.bottle-img{
+  width:auto;
+  max-width:min(380px,86vw);
+  max-height:min(72vh,620px);
+  object-fit:contain;
+  mix-blend-mode:screen; /* ayuda a eliminar el fondo oscuro del PNG */
+  filter:drop-shadow(0 36px 80px rgba(0,0,0,.65));
+}
+
+.finfo .tag{
+  font-family:'Fragment Mono',monospace;
+  font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:1rem;
+}
+.finfo h3{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+  font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.1;
+  margin-bottom:.55rem;
+}
+.finfo .sub{
+  font-family:'Fragment Mono',monospace;
+  font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:.9rem;
+}
+.finfo .desc{
+  font-size:.92rem;line-height:1.62;
+  color:var(--ink-soft);margin-bottom:1.4rem;max-width:36ch;
+}
+
+/* variedades */
+.fvariedades{
+  display:flex;flex-direction:column;gap:.6rem;
+  margin-bottom:1.8rem;
+}
+.fvar-item{
+  display:grid;
+  grid-template-columns:9ch 1fr;
+  align-items:flex-start;
+  gap:.65rem;
+  padding:.55rem 0;
+  border-top:none;
+  border-bottom:.5px solid var(--line);
+}
+.fvar-item:last-child{ border-bottom:none }
+.fvar-item .vn{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.0rem;
+}
+.fvar-item .vd{
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;
+  color:var(--ink-soft);
+  letter-spacing:.02em;
+  line-height:1.5;
+  /* Mantiene altura visual similar en cada variedad */
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+
+.fmeta{
+  display:flex;flex-wrap:wrap;gap:1rem 2rem;
+  border-top:.5px solid var(--line);
+  border-bottom:.5px solid var(--line);
+  padding:1rem 0;margin-bottom:1.6rem;
+}
+.fmeta div{ display:flex;flex-direction:column;gap:3px }
+.fmeta .l{
+  font-family:'Fragment Mono',monospace;
+  font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.fmeta .v{
+  font-family:'Fragment Mono',monospace;font-size:.64rem;color:var(--ink);
+}
+
+.price-block{ margin-bottom:1.4rem }
+.price{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:2.8rem;letter-spacing:-.02em;
+  line-height:1;
+}
+.price small{
+  font-family:'Fragment Mono',monospace;
+  font-size:.58rem;color:var(--ink-soft);letter-spacing:.06em;
+  display:block;margin-top:.3rem;
+}
+
+.buy{
+  display:inline-flex;align-items:center;gap:.8rem;
+  padding:1rem 1.8rem;
+  background:var(--ink);color:var(--bone);
+  border:none;
+  font-family:'Fragment Mono',monospace;
+  font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .4s var(--ease),color .4s var(--ease);
+  width:100%;justify-content:center;
+}
+.buy:hover{ background:var(--wine);color:var(--bone) }
+.buy:active{ background:var(--wine) }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{
+  padding:3.5rem var(--pad) 2.5rem;
+  border-top:.5px solid var(--line);
+  display:flex;flex-direction:column;gap:2rem;
+}
+.f-big{
+  font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+  font-size:clamp(1.8rem,7vw,3.8rem);
+  letter-spacing:-.02em;line-height:.92;
+}
+.f-meta{
+  font-family:'Fragment Mono',monospace;
+  font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);line-height:2.1;
+}
+
+/* ─────────────────────────────────────────
+   MOBILE THUMBNAIL STRIP
+───────────────────────────────────────── */
+@media(hover:none),(pointer:coarse){
+  .cos-thumbs{
+    display:block;margin-top:1.2rem;
+    position:relative;aspect-ratio:4/3;overflow:hidden;
+    border:.5px solid var(--line);
+  }
+  .cos-thumbs .ct{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transform:scale(1.06);
+    transition:opacity 1s var(--ease),transform 6s linear;
+    filter:grayscale(1) brightness(.82) contrast(1.05);
+  }
+  .cos-thumbs .ct.on{ opacity:1;transform:scale(1) }
+  .cos-thumbs .ct-dots{
+    position:absolute;bottom:10px;left:12px;
+    display:flex;gap:5px;z-index:3;
+  }
+  .cos-thumbs .ct-dot{
+    width:5px;height:5px;border-radius:50%;
+    background:rgba(236,228,212,.3);
+    transition:background .4s,width .4s;
+  }
+  .cos-thumbs .ct-dot.on{
+    background:var(--wine);width:14px;border-radius:3px;
+  }
+  .cos-thumbs .ct-yr{
+    position:absolute;top:10px;right:10px;z-index:3;
+    font-family:'Fragment Mono',monospace;font-size:.48rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+    background:rgba(20,17,13,.72);backdrop-filter:blur(4px);
+    padding:3px 7px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   DESKTOP ENHANCEMENTS  ≥820px
+───────────────────────────────────────── */
+@media(min-width:820px){
+  :root{ --pad:2.4rem }
+
+  nav{ padding:1.6rem var(--pad) }
+  .nav-c{ display:block }
+
+  .hero{
+    min-height:100svh;
+    justify-content:flex-end;
+    align-items:stretch;
+    padding:5.2rem 0 clamp(2.4rem, 5vh, 3.6rem);
+  }
+  .hero__foot{
+    width:100%;
+    padding:0 var(--pad);
+    max-width:100%;
+  }
+  .hero h1{
+    width:100%;
+    max-width:min(96vw, 1520px);
+    margin:0 0 clamp(1.75rem, 4vh, 3rem);
+    padding:0;
+    font-size:clamp(7rem, 14.8vw, 17.5rem);
+    line-height:.74;
+    letter-spacing:-.062em;
+    font-variation-settings:'opsz' 144;
+    font-weight:300;
+  }
+  .hero h1 .line{ overflow:hidden;display:block }
+  .hero h1 .line + .line{ margin-top:-.07em }
+  .hero h1 .line > span{ white-space:nowrap }
+  .hero h1 .line:nth-child(2){ margin-left:-.01em }
+  .hero h1 em{ font-style:italic;font-weight:300 }
+  .hero .meta{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:flex-start;
+    gap:clamp(3.5rem, 9vw, 9rem);
+    width:calc(100% + 2 * var(--pad));
+    max-width:none;
+    margin:0 calc(-1 * var(--pad));
+    padding:clamp(2rem, 4.5vh, 3.2rem) var(--pad) 0;
+    border-top:.5px solid var(--line);
+    box-sizing:border-box;
+  }
+  .hero .meta-item{ min-width:10rem }
+  .hero .meta .l{ font-size:.52rem;letter-spacing:.2em }
+  .hero .meta .v{ font-size:.68rem }
+  .hero .cue{ position:absolute;bottom:2.4rem;right:auto;left:var(--pad) }
+
+  .statement{ padding:9rem var(--pad) }
+
+  .arch-tag{ margin-bottom:3rem }
+
+  /* cosecha: 3-column grid */
+  .cosecha{
+    padding:6.5rem var(--pad);
+    grid-template-columns:130px minmax(auto,400px) 1fr;
+    grid-template-areas:"idx lead canvas" ". body canvas";
+    column-gap:3rem;row-gap:2.4rem;
+    align-items:start;
+  }
+  .cosecha .idx{ padding-top:1.1rem }
+  .cosecha .lead .yr{ font-size:clamp(4rem,9vw,7rem) }
+  .cosecha .lead .ti{ max-width:320px;font-size:1.5rem }
+  .cosecha .canvas{ min-height:100%;align-self:stretch }
+
+  /* hover dim */
+  @media(hover:hover) and (pointer:fine){
+    .arch-body.hovering .cosecha:not(.active) .lead .yr span,
+    .arch-body.hovering .cosecha:not(.active) .lead .ti,
+    .arch-body.hovering .cosecha:not(.active) .idx,
+    .arch-body.hovering .cosecha:not(.active) .body{
+      opacity:.22;transition:opacity .6s var(--ease);
+    }
+    .arch-body.hovering .cosecha.active .lead .yr span{
+      color:var(--wine);
+    }
+  }
+
+  /* flavor: 2-column */
+  .flavor{
+    padding:9rem var(--pad);
+    grid-template-columns:1fr 260px;
+    gap:6rem;
+    align-items:center;
+    max-width:1160px;
+  }
+  .st{ grid-template-columns:80px 1fr auto }
+  .st .d{ display:block }
+  .st .n{ grid-column:2 }
+
+  /* finale */
+  .finale{ padding:8rem var(--pad) 5rem }
+  .fgrid{
+    grid-template-columns:1fr 1fr;
+    gap:5rem;
+    max-width:1000px;
+  }
+  .buy{ width:auto;justify-content:flex-start }
+
+  /* footer */
+  footer{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:flex-end;
+    padding:4rem var(--pad) 3rem;
+  }
+  .f-meta{ text-align:right }
+
+  .flavor-media{ max-height:480px }
+}
+
+/* ─────────────────────────────────────────
+   REDUCED MOTION
+───────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  *{ animation:none!important;transition:none!important }
+  .flavor-video{ display:none }
+  .flavor-media{
+    background:url('/journey-elaboracion-bodega-aerea.png') center/cover no-repeat;
+  }
+}
+</style>
+</head>
+<body class="lock">
+
+<!-- ═══════════════════════════════════════
+     LOADER
+════════════════════════════════════════ -->
+<div id="loader">
+  <div class="n" id="ln">0</div>
+  <div class="bar" id="lbar"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <span class="nav-l">Ntra. Sra. de la Soledad</span>
+  <span class="nav-c">Aceuchal · Tierra de Barros</span>
+  <span class="nav-r">1976 — 2026</span>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<header class="hero in">
+  <div class="hero__foot">
+    <h1>
+      <span class="line"><span>Cincuenta</span></span>
+      <span class="line"><span><em>cosechas.</em></span></span>
+    </h1>
+    <div class="meta fade dl2">
+      <div class="meta-item">
+        <span class="l">Origen</span>
+        <span class="v">Aceuchal, Badajoz</span>
+      </div>
+      <div class="meta-item">
+        <span class="l">Denominación</span>
+        <span class="v">DO Ribera del Guadiana</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     STATEMENT
+════════════════════════════════════════ -->
+<section class="statement">
+  <p id="stmt">Medio siglo no es una cifra. Es <em>lo que la tierra dio</em> y <em>lo que aprendimos a darle</em>, depositándose cosecha sobre cosecha hasta caber, hoy, en un solo lugar.</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ARCHIVE
+════════════════════════════════════════ -->
+<div class="arch-tag">
+  <span class="t">El archivo, añada a añada</span>
+  <span class="s">Seis hitos · de cincuenta</span>
+</div>
+
+<div class="arch-body" id="archBody">
+
+<!-- ── 01 / 1976 ── -->
+<section class="cosecha" data-year="1976">
+  <div class="idx">01 — 1976 · Fundación</div>
+  <div class="lead">
+    <span class="yr"><span>1976</span></span>
+    <div class="ti">La primera prensa</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Socios fundadores</span><span class="v">Menos de 20</span></div>
+      <div><span class="l">Uva</span><span class="v">Tierra de Barros</span></div>
+      <div><span class="l">Añada</span><span class="v">Primera</span></div>
+    </div>
+    <p class="fade">Un grupo de viticultores de Aceuchal firman el acta fundacional y comparten la primera prensa. El objetivo, desde el primer día: hacer vino de calidad con lo que da esta tierra. La cosecha fue modesta. Pero salió.</p>
+    <p class="note fade">«Poco vino, pero nuestro.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+<!-- ── 02 / HITO 2 — sustituir por año real ── -->
+<section class="cosecha" data-year="1981">
+  <div class="idx">02 — 1981 · Sede propia</div>
+  <div class="lead">
+    <span class="yr"><span>1981</span></span>
+    <div class="ti">La bodega se levanta</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Socios</span><span class="v">En crecimiento</span></div>
+      <div><span class="l">Instalaciones</span><span class="v">Bodega propia</span></div>
+      <div><span class="l">Añada</span><span class="v">Equilibrada</span></div>
+    </div>
+    <p class="fade">Se levanta la bodega común. El vino deja de repartirse por las casas y empieza a tener un nombre y un lugar. La cooperativa ya es algo que se puede señalar con el dedo.</p>
+    <p class="note fade">«Aquí cabrá todo el pueblo.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+<!-- ── 03 / HITO 3 ── -->
+<section class="cosecha" data-year="1989">
+  <div class="idx">03 — 1989 · Gran añada</div>
+  <div class="lead">
+    <span class="yr"><span>1989</span></span>
+    <div class="ti">El año que todo salió</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Añada</span><span class="v">Excepcional</span></div>
+      <div><span class="l">Vendimia</span><span class="v">Tardía</span></div>
+      <div><span class="l">Carácter</span><span class="v">Concentrado</span></div>
+    </div>
+    <p class="fade">Verano largo y seco, vendimia tardía. La mejor añada de la primera generación. Aún se guardan botellas de aquel año, que solo se abren en bodas y entierros.</p>
+    <p class="note fade">«Guardad seis cajas. No se venden.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+<!-- ── 04 / HITO 4 ── -->
+<section class="cosecha" data-year="1995">
+  <div class="idx">04 — 1995 · Modernización</div>
+  <div class="lead">
+    <span class="yr"><span>1995</span></span>
+    <div class="ti">El depósito de acero</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Avance</span><span class="v">Control de temperatura</span></div>
+      <div><span class="l">Socios</span><span class="v">En expansión</span></div>
+      <div><span class="l">Añada</span><span class="v">Fresca</span></div>
+    </div>
+    <p class="fade">Llega el acero inoxidable y el control de temperatura. Los viejos desconfían; los jóvenes empujan. Aprenden que modernizarse no es traicionar la memoria, sino cuidarla mejor.</p>
+    <p class="note fade">«Lo de siempre, pero más limpio.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+<!-- ── 05 / HITO 5 ── -->
+<section class="cosecha" data-year="2005">
+  <div class="idx">05 — 2005 · Relevo</div>
+  <div class="lead">
+    <span class="yr"><span>2005</span></span>
+    <div class="ti">El relevo generacional</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Nuevas variedades</span><span class="v">Tempranillo · Syrah</span></div>
+      <div><span class="l">Socios</span><span class="v">Más de 700</span></div>
+      <div><span class="l">Añada</span><span class="v">Madura</span></div>
+    </div>
+    <p class="fade">Los hijos de los fundadores toman las riendas. Traen ideas nuevas, pero la primera vendimia que dirigen la hacen con las manos de sus padres encima de las suyas. El saber se pasa tocando.</p>
+    <p class="note fade">«Hazlo tú, que yo miro.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+<!-- ── 06 / HITO 6 ── -->
+<section class="cosecha" data-year="2016">
+  <div class="idx">06 — 2016 · Reconocimiento</div>
+  <div class="lead">
+    <span class="yr"><span>2016</span></span>
+    <div class="ti">El vino que salió del pueblo</div>
+  </div>
+  <div class="body">
+    <div class="anada fade">
+      <div><span class="l">Sello</span><span class="v">DO Ribera del Guadiana</span></div>
+      <div><span class="l">Medallas</span><span class="v">7 (2 oro · 5 plata)</span></div>
+      <div><span class="l">Añada</span><span class="v">Fina</span></div>
+    </div>
+    <p class="fade">Un jurado de fuera prueba el vino y le da un premio. Lo que se hacía por costumbre se reconoce como excelencia. Nada cambió en la bodega; cambió cómo el mundo los miraba.</p>
+    <p class="note fade">«No hicimos nada distinto.»</p>
+  </div>
+  <div class="canvas"></div>
+</section>
+
+</div><!-- /arch-body -->
+
+<!-- ═══════════════════════════════════════
+     FLAVOR
+════════════════════════════════════════ -->
+<section class="flavor">
+  <div class="col">
+    <div class="k">Legado y memoria</div>
+    <h2>Este vino no lo hizo un año. Lo hicieron <em>cincuenta.</em></h2>
+    <p>Cada cosecha dejó algo. Una variedad que funcionó mejor que otra. Una forma de trabajar la viña que mejoró lo anterior. Una decisión que se repitió porque era la correcta. En cincuenta años hemos aprendido a leer esta tierra, a cultivarla con criterio y a sacar de ella lo mejor que puede dar.</p>
+  </div>
+  <div class="flavor-media">
+    <video
+      class="flavor-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/journey-elaboracion-bodega-aerea.png"
+      aria-label="Elaboración en bodega, Viña Aceuchal"
+    >
+      <source src="/videos/flavor-copa.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FINALE / PRODUCTO
+════════════════════════════════════════ -->
+<section class="finale">
+  <div class="lead-line">El vino del <em>cincuenta aniversario.</em></div>
+  <div class="fgrid">
+
+    <div class="fbottle">
+      <img src="botella.png" alt="Viña Aceuchal Roble Selección — Edición 50 aniversario" class="bottle-img">
+    </div>
+
+    <div class="finfo in">
+      <div class="tag fade">Edición cincuenta aniversario</div>
+      <h3 class="fade dl1">Viña Aceuchal<br>Roble Selección</h3>
+      <div class="sub fade dl2">Tinto Roble · DO Ribera del Guadiana · 2026</div>
+
+      <p class="desc fade dl2">Tres meses en barrica nueva. Vainilla, café y tostado — sin tapar la fruta ni la tierra. Sin estabilizar. Edición limitada.</p>
+
+      <div class="fvariedades fade dl2">
+        <div class="fvar-item">
+          <span class="vn">Tempranillo</span>
+          <span class="vd">La variedad tinta reina de España. Fruta roja, taninos suaves, excelente capacidad de envejecimiento.</span>
+        </div>
+        <div class="fvar-item">
+          <span class="vn">Mazuelo</span>
+          <span class="vd">Alta acidez — la que le falta a los vinos extremeños — y color intenso. Aporta estructura y longevidad.</span>
+        </div>
+        <div class="fvar-item">
+          <span class="vn">Syrah</span>
+          <span class="vd">Frutos negros, moras, ciruelas. Y los aromas del monte extremeño: hinojo, tomillo, jara, hierbas silvestres.</span>
+        </div>
+      </div>
+
+      <div class="fmeta fade dl3">
+        <div><span class="l">Origen</span><span class="v">Aceuchal, Badajoz</span></div>
+        <div><span class="l">Variedades</span><span class="v">Temp. · Maz. · Syrah</span></div>
+        <div><span class="l">Crianza</span><span class="v">3 meses barrica nueva</span></div>
+        <div><span class="l">Producción</span><span class="v">Edición limitada</span></div>
+      </div>
+
+      <div class="price-block fade dl3">
+        <div class="price">35 €<small>pack 2 botellas + packaging</small></div>
+      </div>
+
+      <a class="buy fade dl4" href="https://www.bodegalasoledad.com/tiendacomprarvino/tienda/" target="_blank" rel="noopener" id="buy">
+        Comprar edición limitada
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <span class="f-big">Mil novecientos<br>setenta y seis.</span>
+  <span class="f-meta">
+    Ntra. Sra. de la Soledad<br>
+    Aceuchal · Tierra de Barros<br>
+    DO Ribera del Guadiana · 1976—2026
+  </span>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.14/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ── loader ── */
+  const loader = document.getElementById('loader');
+  const lbar   = document.getElementById('lbar');
+  const ln     = document.getElementById('ln');
+  const t0 = performance.now(), dur = 1400;
+  (function tick(now){
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    lbar.style.width = (p * 100) + '%';
+    if(ln) ln.textContent = String(Math.round(50 * e));
+    if(p < 1){ requestAnimationFrame(tick); }
+    else { setTimeout(() => { loader.classList.add('done'); document.body.classList.remove('lock'); }, 320); }
+  })(t0);
+
+  /* ── smooth scroll ── */
+  if(window.Lenis){
+    const lenis = new Lenis({ lerp: .082 });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+
+  /* ── intersection reveals ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .18 });
+
+  document.querySelectorAll('.cosecha, .flavor, .finale, .statement').forEach(el => io.observe(el));
+
+  /* ── statement word reveal ── */
+  const stmt = document.getElementById('stmt');
+  (function(){
+    const walker = document.createTreeWalker(stmt, NodeFilter.SHOW_TEXT);
+    const nodes  = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if(!w.trim()){ frag.appendChild(document.createTextNode(w)); }
+        else {
+          const s = document.createElement('span');
+          s.className = 'w'; s.textContent = w;
+          frag.appendChild(s);
+        }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  })();
+
+  const words = [...stmt.querySelectorAll('.w')];
+
+  function stmtScroll(){
+    const r = stmt.getBoundingClientRect();
+    const a = innerHeight * .85, b = innerHeight * .25;
+    const p = Math.min(1, Math.max(0, (a - r.top) / (a - b)));
+    const n = Math.floor(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i <= n));
+  }
+
+  /* ── hero variable-font scroll ── */
+  const h1 = document.querySelector('.hero h1');
+  const heroDesktop = matchMedia('(min-width:820px)').matches;
+  function liveType(){
+    if(!h1 || heroDesktop) return;
+    const y = Math.min(1, scrollY / innerHeight);
+    h1.style.fontVariationSettings = "'opsz' " + (144 - y * 60).toFixed(0);
+    h1.style.letterSpacing = (-.04 + y * .018).toFixed(3) + 'em';
+  }
+
+  /* ── flavor video (respect reduced motion) ── */
+  const flavorVideo = document.querySelector('.flavor-video');
+  if(flavorVideo && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    flavorVideo.pause();
+    flavorVideo.removeAttribute('autoplay');
+  }
+
+  /* ── rAF loop ── */
+  function loop(){ stmtScroll(); liveType(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  /* ══════════════════════════════════════════
+     COSECHA IMAGE INTERACTION
+  ═══════════════════════════════════════════ */
+  const IMAGES = {
+    '1976': ['La primera prensa', 'Los socios fundadores', 'El primer mosto'],
+    '1981': ['La bodega nueva',   'Primeras barricas',    'La inauguración'],
+    '1989': ['Vendimia tardía',   'La gran añada',        'El viñedo en septiembre'],
+    '1995': ['Depósitos de acero','La sala nueva',        'Control de temperatura'],
+    '2005': ['El relevo',         'Padre e hijo',         'Primera vendimia dirigida'],
+    '2016': ['El reconocimiento', 'La medalla',           'Cata del jurado']
+  };
+
+  /* Picsum como placeholder; sustituye getImg() por rutas reales cuando tengas las fotos */
+  const SIZES = [[300,380],[260,340],[340,300],[280,400],[320,330],[240,360]];
+  function getImg(year, i){
+    const [w, h] = SIZES[(parseInt(year) + i) % SIZES.length];
+    return { url: `https://picsum.photos/seed/${year}-${i}/${w}/${h}?grayscale`, w, h };
+  }
+
+  const fine      = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const cosechas  = [...document.querySelectorAll('.cosecha')];
+
+  if(fine){
+    /* ── DESKTOP: imágenes en canvas con paralaje de cursor ── */
+    const archBody = document.getElementById('archBody');
+    const SLOTS = [
+      { x:6,  y:48, s:1.0,  z:3 },
+      { x:44, y:22, s:0.70, z:2 },
+      { x:36, y:76, s:0.80, z:4 }
+    ];
+
+    cosechas.forEach(cos => {
+      const year   = cos.dataset.year;
+      const lead   = cos.querySelector('.lead');
+      const canvas = cos.querySelector('.canvas');
+      const labels = IMAGES[year] || [];
+      let built = false, imgs = [], cap = null, idx = 0, timer = null;
+
+      function build(){
+        if(built) return; built = true;
+        labels.forEach((label, i) => {
+          const meta = getImg(year, i);
+          const slot = SLOTS[i % SLOTS.length];
+          const im   = document.createElement('img');
+          im.className = 'cv-img';
+          im.src = meta.url; im.alt = label; im.dataset.label = label;
+          im.style.width   = (meta.w * slot.s) + 'px';
+          im.style.height  = (meta.h * slot.s) + 'px';
+          im.style.left    = slot.x + '%';
+          im.style.top     = slot.y + '%';
+          im.style.marginTop = (-meta.h * slot.s / 2) + 'px';
+          im.style.zIndex  = slot.z;
+          canvas.appendChild(im);
+          imgs.push(im);
+        });
+        cap = document.createElement('div');
+        cap.className = 'cv-cap';
+        cap.style.left = '6%'; cap.style.bottom = '8%';
+        canvas.appendChild(cap);
+      }
+
+      lead.style.cursor = 'default';
+
+      lead.addEventListener('pointerenter', () => {
+        build();
+        archBody.classList.add('hovering');
+        cosechas.forEach(c => c.classList.remove('active'));
+        cos.classList.add('active');
+        idx = 0;
+        imgs.forEach((im, i) => setTimeout(() => im.classList.add('show'), i * 100));
+        if(cap && labels.length){
+          cap.textContent = '01 / ' + String(labels.length).padStart(2,'0') + ' · ' + labels[0];
+          cap.classList.add('show');
+        }
+        clearInterval(timer);
+        timer = setInterval(() => {
+          if(imgs.length < 2) return;
+          idx = (idx + 1) % imgs.length;
+          imgs.forEach((im, i) => {
+            im.style.filter = i === idx
+              ? 'grayscale(1) brightness(1) contrast(1.08)'
+              : 'grayscale(1) brightness(.68) contrast(1.04)';
+          });
+          if(cap) cap.textContent = String(idx + 1).padStart(2,'0') + ' / ' + String(labels.length).padStart(2,'0') + ' · ' + labels[idx];
+        }, 1400);
+      });
+
+      lead.addEventListener('pointermove', e => {
+        const r  = cos.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width  - .5;
+        const py = (e.clientY - r.top)  / r.height - .5;
+        imgs.forEach((im, i) => {
+          const d = (i + 1) * 7;
+          im.style.transform = `translate(${px * d}px,${py * d}px)`;
+        });
+      });
+
+      lead.addEventListener('pointerleave', () => {
+        archBody.classList.remove('hovering');
+        cos.classList.remove('active');
+        clearInterval(timer);
+        imgs.forEach(im => { im.classList.remove('show'); im.style.transform = ''; im.style.filter = ''; });
+        if(cap) cap.classList.remove('show');
+      });
+    });
+
+  } else {
+    /* ── MÓVIL/TOUCH: tira de miniaturas que rotan solas ── */
+    cosechas.forEach(cos => {
+      const year   = cos.dataset.year;
+      const labels = IMAGES[year] || [];
+      if(!labels.length) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'cos-thumbs';
+
+      labels.forEach((label, i) => {
+        const meta = getImg(year, i);
+        const im   = document.createElement('img');
+        im.className = 'ct' + (i === 0 ? ' on' : '');
+        im.src = meta.url; im.alt = label;
+        wrap.appendChild(im);
+      });
+
+      const yr = document.createElement('span');
+      yr.className = 'ct-yr'; yr.textContent = year;
+      wrap.appendChild(yr);
+
+      const dots = document.createElement('div');
+      dots.className = 'ct-dots';
+      labels.forEach((_, i) => {
+        const d = document.createElement('span');
+        d.className = 'ct-dot' + (i === 0 ? ' on' : '');
+        dots.appendChild(d);
+      });
+      wrap.appendChild(dots);
+
+      /* insertar en body, antes del canvas */
+      const canvas = cos.querySelector('.canvas');
+      cos.insertBefore(wrap, canvas);
+
+      const ims = [...wrap.querySelectorAll('.ct')];
+      const dts = [...wrap.querySelectorAll('.ct-dot')];
+      let ci = 0, timer = null;
+
+      function step(){
+        ims[ci].classList.remove('on'); dts[ci].classList.remove('on');
+        ci = (ci + 1) % ims.length;
+        ims[ci].classList.add('on'); dts[ci].classList.add('on');
+      }
+
+      const vio = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if(e.isIntersecting){ if(!timer) timer = setInterval(step, 2600); }
+          else { clearInterval(timer); timer = null; }
+        });
+      }, { threshold: .4 });
+      vio.observe(cos);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
